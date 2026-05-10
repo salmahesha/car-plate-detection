@@ -1,0 +1,41 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Playwrite+GB+J+Guides:ital@0;1&display=swap');
+*{font-family: "Playwrite GB J Guides", cursive;
+  font-weight: 400;
+  font-style: normal;}
+.container-main{
+    @apply w-[85%] mx-auto
+}
+.active {
+    border: 1px solid transparent;
+    border-radius: 16px;
+    background:
+        linear-gradient(#0b1120, #0b1120) padding-box,
+        linear-gradient(
+            135deg,
+            #082f49,
+            #0369a1,
+            #0ea5e9,
+            #38BDF8
+        ) border-box;
+}
+.border-gradient{
+        border: 3px solid transparent;
+    border-radius: 16px;
+    background:
+        linear-gradient(#0b1120, #0b1120) padding-box,
+        linear-gradient(
+            135deg,
+            #082f49,
+            #0369a1,
+            #0ea5e9,
+            #38BDF8
+        ) border-box;
+
+}
+.color-gradient{
+    background: linear-gradient(#082f49,
+            #0369a1,
+            #0ea5e9,
+            #38BDF8) color;
+}

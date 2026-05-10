@@ -1,0 +1,72 @@
+
+# =========================
+# Python
+# =========================
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pyc
+
+# Virtual environment
+venv/
+env/
+.venv/
+
+# =========================
+# ML / Model Files
+# =========================
+*.npy
+*.pkl
+*.joblib
+model/
+
+# =========================
+# Dataset / Data
+# =========================
+dataset/
+data/
+kaggle_data/
+
+# =========================
+# Upload folders
+# =========================
+uploads/
+processed/
+
+# =========================
+# Logs
+# =========================
+*.log
+
+# =========================
+# OS files
+# =========================
+.DS_Store
+Thumbs.db
+
+# =========================
+# IDE
+# =========================
+.vscode/
+.idea/
+
+# =========================
+# Tailwind / Frontend build
+# =========================
+node_modules/
+dist/
+build/
+.cache/
+.parcel-cache/
+
+# Tailwind output file
+*.css.map
+
+
+# =========================
+# Environment variables
+# =========================
+.env
+.env.local
+.env.production

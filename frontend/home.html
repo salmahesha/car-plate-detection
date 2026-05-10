@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Filter Studio - Welcome</title>
+    <link rel="stylesheet" href="./css/output.css">
+</head>
+
+<body class="bg-slate-950 text-slate-200 min-h-screen overflow-x-hidden font-sans">
+
+    <nav class="fixed top-0 w-full z-50 px-8 py-6 flex justify-between items-center bg-slate-950 bg-opacity-50 backdrop-blur-md">
+        <div class="flex items-center gap-2">
+            <div class="w-8 h-8 bg-cyan-500 rounded-full flex items-center justify-center">
+                <svg class="w-5 h-5 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                </svg>
+            </div>
+            <span class="font-bold tracking-widest text-sm uppercase">Image Filter Studio</span>
+        </div>
+        <div class="flex items-center gap-6">
+            <button class="text-slate-400 hover:text-white transition-colors">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                </svg>
+            </button>
+            <div class="w-10 h-10 rounded-full border border-slate-700 p-1">
+                <img src="https://ui-avatars.com/api/?name=User&background=0D8ABC&color=fff" class="rounded-full" alt="profile">
+            </div>
+        </div>
+    </nav>
+
+    <main class="container mx-auto px-8 pt-32 md:pt-16 min-h-screen flex flex-col md:flex-row items-center gap-12">
+
+        <div class="w-full md:w-1/2 space-y-8 z-10">
+            <div class="space-y-4">
+                <h2 class="text-slate-400 font-semibold tracking-widest text-xs uppercase">Welcome To</h2>
+                <h1 class="text-5xl md:text-7xl font-extrabold text-white tracking-tight leading-tight">
+                    IMAGE <span class="text-cyan-400">FILTER</span><br>STUDIO
+                </h1>
+                <div class="w-16 h-1 bg-cyan-500 rounded"></div>
+            </div>
+
+            <p class="text-slate-400 text-lg max-w-md">
+                Powerful image processing tools to apply advanced filters, analyze details, and bring your images to life.
+            </p>
+
+            <div class="space-y-4">
+                <div class="flex items-start gap-4 p-4 rounded-xl border border-slate-800 bg-slate-900 bg-opacity-30 hover:border-cyan-500 transition-all">
+                    <div class="p-3 bg-slate-900 rounded-lg border border-slate-700 text-cyan-400">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-white uppercase text-sm tracking-wider">Advanced Filters</h3>
+                        <p class="text-xs text-slate-500 mt-1">Apply Gaussian, Sobel, Edge Detection and more.</p>
+                    </div>
+                </div>
+
+                <div class="flex items-start gap-4 p-4 rounded-xl border border-slate-800 bg-slate-900 bg-opacity-30 hover:border-cyan-500 transition-all">
+                    <div class="p-3 bg-slate-900 rounded-lg border border-slate-700 text-cyan-400">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-white uppercase text-sm tracking-wider">Image Analysis</h3>
+                        <p class="text-xs text-slate-500 mt-1">View histograms, detect objects and extract details.</p>
+                    </div>
+                </div>
+            </div>
+
+            <button  class="bg-cyan-500 get-started text-black font-bold px-10 py-4 rounded-full flex items-center gap-3 uppercase text-xs tracking-widest hover:bg-cyan-400 transition-all">
+                Get Started 
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+            </button>
+        </div>
+
+        <div class="w-full md:w-1/2 relative flex justify-center py-12">
+            <div class="relative bg-slate-900 bg-opacity-40 backdrop-blur-xl p-12 rounded-3xl border border-slate-800 w-full max-w-lg aspect-video md:aspect-[4/3] flex items-center justify-center">
+                
+                <div class="absolute top-6 left-6 w-8 h-8 border-t border-l border-cyan-500"></div>
+                <div class="absolute bottom-6 right-6 w-8 h-8 border-b border-r border-cyan-500"></div>
+
+                <div class="relative">
+                    <img src="./images/background.jpeg" class="w-full">
+
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="fixed bottom-8 w-full text-center">
+        <p class="text-slate-500 italic text-xs tracking-widest uppercase">
+            " Transform pixels into possibilities "
+        </p>
+    </footer>
+<script src="./js/index.js"></script>
+</body>
+</html>
