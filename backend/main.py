@@ -149,29 +149,54 @@ train_labels = np.load(os.path.join(BASE_DIR, "model", "y_train.npy"))
 
 @app.post("/detect/")
 async def detect(data: DetectRequest):
+
     if not os.path.exists(data.path):
         return {"message": "error", "detail": "file not found"}
+
     try:
         result = detect_plate(data.path, train_features, train_labels)
-        if result["image"] is not None:
-            output_path = f"processed/detect_{os.path.basename(data.path)}"
+
+        output_path = None
+        plate_path = ""
+
+        # ======================
+        # Save detected image
+        # ======================
+        if result.get("image") is not None:
+            output_path = os.path.join(
+                "processed",
+                f"detect_{os.path.basename(data.path)}"
+            )
+
             save_img = cv2.cvtColor(result["image"], cv2.COLOR_RGB2BGR)
             cv2.imwrite(output_path, save_img)
-        
-        plate_path = ""
-        if result.get("plate_crop") is not None:
-            plate_path = f"processed/plate_{os.path.basename(data.path)}"
-            cv2.imwrite(plate_path, cv2.cvtColor(result["plate_crop"], cv2.COLOR_RGB2BGR))
-            
+
+        # ======================
+        # Save plate crop
+        # ======================
+        if result.get("plate_crop") is not None and result["plate_crop"] is not None:
+            plate_path = os.path.join(
+                "processed",
+                f"plate_{os.path.basename(data.path)}"
+            )
+
+            cv2.imwrite(
+                plate_path,
+                cv2.cvtColor(result["plate_crop"], cv2.COLOR_RGB2BGR)
+            )
+
         return {
             "message": "done",
-            "plate_number": result["plate_number"],
+            "plate_number": result.get("plate_number", ""),
             "path": output_path,
             "plate_path": plate_path
         }
+
     except Exception as e:
-        return {"message": "error", "detail": str(e)}
-# Clear API
+        return {
+            "message": "error",
+            "detail": str(e)
+        }# Clear API
 @app.post("/clear")
 def clear():
     clear_folders()

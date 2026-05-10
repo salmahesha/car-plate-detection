@@ -112,29 +112,96 @@ def histogram(img , filename):
     plt.close()
 
     return path
-def binaryThreshold(img, t=120):
-    out = np.zeros_like(img)
-    for i in range(img.shape[0]):
-        for j in range(img.shape[1]):
-            out[i, j] = 255 if img[i, j] > t else 0
-    return out
+def binaryThreshold(gray_image, threshold_value=120):
 
-def dilationBlack(img):
-    h, w = img.shape
-    padded = np.pad(img, 1, constant_values=255)
-    out = np.full_like(img, 255)
-    for i in range(h):
-        for j in range(w):
-            if np.min(padded[i:i+3, j:j+3]) == 0:
-                out[i, j] = 0
-    return out
+    binary_image = np.zeros_like(gray_image)
 
-def erosionBlack(img):
-    h, w = img.shape
-    padded = np.pad(img, 1, constant_values=255)
-    out = np.full_like(img, 255)
-    for i in range(h):
-        for j in range(w):
-            if np.max(padded[i:i+3, j:j+3]) == 0:
-                out[i, j] = 0
-    return out
+    for row in range(gray_image.shape[0]):
+        for col in range(gray_image.shape[1]):
+
+            pixel_value = gray_image[row, col]
+
+            if pixel_value > threshold_value:
+                binary_image[row, col] = 255
+            else:
+                binary_image[row, col] = 0
+
+    return binary_image
+
+def dilationBlack(binary_image):
+
+    kernel = np.ones((3,3))
+
+    padded_image = np.pad(binary_image, 1, constant_values=255)
+
+    dilated_image = np.full_like(binary_image, 255)
+
+    for row in range(binary_image.shape[0]):
+        for col in range(binary_image.shape[1]):
+
+            region = padded_image[row:row+3, col:col+3]
+
+            if np.min(region) == 0:
+                dilated_image[row, col] = 0
+
+    return dilated_image
+
+def erosionBlack(binary_image):
+
+    kernel = np.ones((3,3))
+
+    padded_image = np.pad(binary_image, 1, constant_values=255)
+
+    eroded_image = np.full_like(binary_image, 255)
+
+    for row in range(binary_image.shape[0]):
+        for col in range(binary_image.shape[1]):
+
+            region = padded_image[row:row+3, col:col+3]
+
+            if np.max(region) == 0:
+                eroded_image[row, col] = 0
+
+    return eroded_image
+def connectedComponents(binary_image):
+
+    visited = np.zeros_like(binary_image)
+    components = []
+
+    rows, cols = binary_image.shape
+
+    directions = [
+        (-1,0), (1,0),
+        (0,-1), (0,1)
+    ]
+
+    for row in range(rows):
+        for col in range(cols):
+
+            if binary_image[row, col] == 255 and visited[row, col] == 0:
+
+                stack = [(row, col)]
+                visited[row, col] = 1
+                current_component = []
+
+                while stack:
+
+                    r, c = stack.pop()
+                    current_component.append((r, c))
+
+                    for dx, dy in directions:
+
+                        nr, nc = r + dx, c + dy
+
+                        if (
+                            0 <= nr < rows and
+                            0 <= nc < cols and
+                            binary_image[nr, nc] == 255 and
+                            visited[nr, nc] == 0
+                        ):
+                            visited[nr, nc] = 1
+                            stack.append((nr, nc))
+
+                components.append(current_component)
+
+    return components
